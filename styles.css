@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
+button {
+  font-weight: 500;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  margin: 0;
+  height: 100vh;
+  background-image: linear-gradient(
+    0deg,
+    rgb(247, 247, 247) 28.3%,
+    rgb(252, 221, 221) 92%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.music-container {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 20px 20px 0 rgba(252, 169, 169, 0.6);
+  display: flex;
+  padding: 20px 30px;
+  margin: 100px 0;
+  position: relative; /* establishing a stacking context, we're going to position the music-info absolute*/
+  z-index: 10; /* z-index only works on positioned elements */
+}
+
+.img-container {
+  --h: 50px;
+
+  width: 110px;
+  height: var(--h);
+  position: relative;
+}
+
+/* make a round circle in the middle so it looks like a record*/
+.img-container::after {
+  content: "";
+  background-color: #fff;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: var(--h);
+  transform: translate(-50%, -50%);
+}
+
+.img-container img {
+  /* width: 100%;  */
+  height: 200%;
+  aspect-ratio: 1 / 1; /* Forces the img to be squared*/
+  object-fit: cover;
+  border-radius: 50%;
+  position: absolute;
+  top: -100%;
+
+  animation: rotate 3s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-container.play .img-container img {
+  animation-play-state: running;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.navigation .action-btn {
+  background-color: #fff;
+  border: 0;
+  color: #dfdbdf;
+  font-size: 20px;
+  padding: 10px;
+  margin: 0 20px;
+  cursor: pointer;
+}
+
+.navigation .action-btn-big {
+  color: #cdc2d0;
+  font-size: 25px;
+}
+
+.navigation .action-btn-big:focus {
+  outline: none;
+}
+
+.music-info {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 15px 15px 0px 0px;
+  padding: 15px 10px 10px 120px; 
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: calc(100% - 40px);
+  opacity: 0;
+  transform: translateY(0%);
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in; 
+}
+
+
+.music-container.play .music-info {
+  /* this is state-base UI so using transition is better than animation */
+  /* animation: fadein 1s ease forwards; */
+  opacity: 1;   
+  transform: translateY(-100%); 
+}
+
+/* @keyframes fadein {
+  to {
+    opacity: 1; 
+    transform: translateY(-100%);
+  }
+} */
+
+.music-info h4 {
+  margin: 0; 
+}
+
+.progress-container {
+  background-color: #fff;  
+  border-radius: 5px;  
+  margin: 10px 0;   
+  width: 100%;  
+  height: 4px;  
+  cursor: pointer; 
+}
+
+.progress {
+  background-color: #fe8daa;  
+  width: 0%;   
+  height: 4px;  
+  border-radius: 5px; 
+  transition: width 0.1 linear; 
+}
