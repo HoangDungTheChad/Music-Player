@@ -9,7 +9,7 @@ const title = document.querySelector("#title");
 const cover = document.querySelector("#cover");
 
 // song titles
-let songs = ["Cô gái m52", "Đừng làm trái tim anh đau", "Thích thích"];
+let songs = ["Cô gái m52", "Đừng làm trái tim anh đau", "Thích thích", "Yến is my crush"];
 
 // Keep track of songs
 let songIndex = 0;
